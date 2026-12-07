@@ -11,7 +11,7 @@
     "debugger"
   ],
   "host_permissions": [
-    "https://scanner.check-pqc.example/*",
+    "https://check-pqc-scanner.onrender.com/*",
     "http://localhost:8080/*"
   ],
   "background": {

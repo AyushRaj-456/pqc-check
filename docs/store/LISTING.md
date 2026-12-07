@@ -8,6 +8,10 @@ All copy follows `docs/13-GLOSSARY-AND-CLAIMS.md` and `docs/11-DEPLOYMENT-AND-RE
 - **Short name:** `Check PQC`
 - **Category:** Privacy & Security (secondary: Developer Tools)
 - **Language:** English
+- **Privacy Policy URL (for Store Dashboard):** `https://github.com/AyushRaj-456/pqc-check/blob/main/PRIVACY_POLICY.md`
+- **Support / Homepage URL:** `https://github.com/AyushRaj-456/pqc-check`
+- **Maintainer Contact Email:** `ayushraj040506@gmail.com`
+- **Store Icon (`128×128`):** `docs/store/assets/icon-128.png`
 
 ### Short Description (127 / 132 chars)
 > See whether a site supports post-quantum key exchange, and get a heads-up before sharing long-term sensitive data where it doesn't.
@@ -35,7 +39,7 @@ Check PQC shows what a site's server supports as observed by our scanner; **it d
 | Content script (`https://*/*`, `http://*/*`) | Needed to read the top-level hostname of the active page, inspect form field attributes and visible labels locally before the user types, and show a non-blocking warning banner when applicable. Typed values, files, and keystrokes are never read or transmitted. |
 | `storage` | Stores user preferences, ignore/mute lists, local scan cache, weekly aggregate counts (no hostnames), and ephemeral tab/deep-analysis session state locally on the user's device. |
 | `debugger` | Declared as a required permission because Chrome MV3 does not allow `"debugger"` in `optional_permissions`. Never attached automatically; used **only** when a developer explicitly clicks **Start** in Deep analysis to read CDP `Network` `securityDetails` on the active tab locally. |
-| Scanner host permission (`https://scanner.check-pqc.example/*`) | Sends only `GET /v1/scan?host=<hostname>` for eligible `https://` top-level hostnames because Chrome extension APIs do not expose TLS handshake key-exchange groups passively. |
+| Scanner host permission (`https://check-pqc-scanner.onrender.com/*`) | Sends only `GET /v1/scan?host=<hostname>` for eligible `https://` top-level hostnames because Chrome extension APIs do not expose TLS handshake key-exchange groups passively. |
 
 ## 4. Privacy Practices Tab Answers
 

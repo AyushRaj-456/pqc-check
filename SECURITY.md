@@ -4,7 +4,7 @@
 
 If you discover a security or privacy vulnerability in **Check PQC: Post-Quantum Site Check** (for example, an SSRF bypass in the Go scanner, a privacy invariant violation, or an XSS issue in the extension), please report it privately rather than opening a public issue.
 
-- **Contact:** Use GitHub Security Advisories ("Report a vulnerability" on the repository Security tab) or email the maintainers at `security@check-pqc.example` *(replace with the active maintainer contact before public launch)*.
+- **Contact:** Use GitHub Security Advisories ("Report a vulnerability" on `https://github.com/AyushRaj-456/pqc-check/security`) or email the maintainer at `ayushraj040506@gmail.com`.
 - **Acknowledgement:** We aim to acknowledge reports within **7 days** and provide an assessment or remediation timeline shortly after.
 - **Disclosure:** Please allow reasonable time for a fix and release before public disclosure.
 

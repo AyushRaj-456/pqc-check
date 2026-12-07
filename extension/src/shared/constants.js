@@ -6,7 +6,7 @@
 
 export const IS_RELEASE_BUILD = false;
 
-export const PROD_SCANNER_BASE_URL = "https://scanner.check-pqc.example";
+export const PROD_SCANNER_BASE_URL = "https://check-pqc-scanner.onrender.com";
 export const DEV_SCANNER_BASE_URL = "http://localhost:8080";
 
 export const SCANNER_BASE_URL = IS_RELEASE_BUILD

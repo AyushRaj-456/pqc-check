@@ -103,10 +103,10 @@ Format: **ID — Title** · Status · Date · Context · Decision · Consequence
 - **Consequences:** Zero bundle bloat and zero external dependencies; multi-level regional suffixes outside the built-in table are treated as 2-label suffixes, which is clearly disclosed to developers.
 
 ## ADR-019 — Public scanner host origin & hosting-log disclosure
-- **Status:** Accepted (pending live deployment URL override) · **Date:** 2026-12-06
+- **Status:** Accepted · **Date:** 2026-12-07
 - **Context:** Release builds require a fixed single `https://` scanner origin in `dist/manifest.json` (`docs/11-DEPLOYMENT-AND-RELEASE.md` §2), and `PRIVACY_POLICY.md` must honestly describe both scanner application memory behaviour and PaaS edge logs (`docs/07-SECURITY-AND-PRIVACY.md` §6).
-- **Decision:** Keep `https://scanner.check-pqc.example` as the release build default in `extension/manifest.json` and `scripts/build.mjs` (overridable via `SCANNER_HOST=https://...` at release build time without modifying tracked defaults). Document in `PRIVACY_POLICY.md` §5 and `scanner/deploy/README.md` that the Go scanner writes zero hostnames or client IPs to disk or application logs (`ErrorLog: io.Discard`, in-memory LRU cache <= 6h, salted in-memory rate-limit hashes), while any PaaS edge proxy (Render or Google Cloud Run) logs metadata outside the container according to that host's retention settings and must be pinned in `PRIVACY_POLICY.md` when deployed.
-- **Consequences:** Prevents accidental release of an extension pointing to an unreviewed endpoint; `scripts/check-privacy.mjs --dir dist --release --check-policy` enforces that `dist/manifest.json`'s `host_permissions` origin matches `PRIVACY_POLICY.md`.
+- **Decision:** Deployed `check-pqc-scanner` on Render Free Web Service at **`https://check-pqc-scanner.onrender.com`** (`render.yaml`, `TRUSTED_PROXY=true`) and set it as the release origin in `extension/manifest.json`, `extension/src/shared/constants.js`, `PRIVACY_POLICY.md`, and `docs/store/LISTING.md` (with `SCANNER_HOST` override supported in `scripts/build.mjs`). Documented in `PRIVACY_POLICY.md` §5 that the scanner container writes zero hostnames, query strings, or client IPs to logs or disk (in-memory LRU cache <= 6h, salted in-memory rate-limit hashes), while Render's platform edge proxy may retain standard HTTP request metadata outside the container under Render's log-retention policy.
+- **Consequences:** Resolves the final open deployment item; `scripts/check-privacy.mjs --dir dist --release --strict-store` guarantees no `.example` placeholder URL or email exists in the packaged release bundle or `PRIVACY_POLICY.md`.
 
 ## ADR-020 — Report runner politeness & zero-dependency ZIP packager
 - **Status:** Accepted · **Date:** 2026-12-06

@@ -36,11 +36,11 @@ jobs:
       - name: Run extension unit tests
         run: node --test extension/tests/*.test.js
 
-      - name: Run privacy, policy, build, and zip package
+      - name: Run privacy, policy, store-readiness, build, and zip package
         run: |
           node scripts/check-privacy.mjs --dir extension --check-policy
           node scripts/build.mjs
-          node scripts/check-privacy.mjs --dir dist --release --check-policy
+          node scripts/check-privacy.mjs --dir dist --release --strict-store
           node scripts/package.mjs
 
       - name: Verify release ZIP matches manifest version

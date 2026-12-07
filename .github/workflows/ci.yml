@@ -66,10 +66,10 @@ jobs:
       - name: Run privacy and manifest check (dev + policy coverage)
         run: node scripts/check-privacy.mjs --dir extension --check-policy
 
-      - name: Build release bundle and verify release manifest + policy coverage
+      - name: Build release bundle and verify release manifest + store readiness
         run: |
           node scripts/build.mjs
-          node scripts/check-privacy.mjs --dir dist --release --check-policy
+          node scripts/check-privacy.mjs --dir dist --release --strict-store
           node scripts/package.mjs
 
   go-report:

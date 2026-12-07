@@ -1,13 +1,14 @@
 # Privacy Policy — Check PQC: Post-Quantum Site Check
 
-**Effective date:** 2026-12-05  
-**Contact:** `security@check-pqc.example` *(update with maintainer contact before public store release)*
+**Effective date:** 2026-12-07  
+**Contact:** `ayushraj040506@gmail.com`  
+**Repository:** `https://github.com/AyushRaj-456/pqc-check`
 
 Check PQC: Post-Quantum Site Check ("Check PQC") is built around **local-first processing, zero telemetry, and minimal data collection**.
 
 ## 1. What Data Leaves Your Device
 
-- **Eligible HTTPS page hostnames only:** When you visit an `https://` website that is not on your ignore list (and when the extension is enabled), the extension sends **only the hostname** (`GET /v1/scan?host=<hostname>`) to the configured scanner service (`https://scanner.check-pqc.example` in release builds; `http://localhost:8080` in local development builds).
+- **Eligible HTTPS page hostnames only:** When you visit an `https://` website that is not on your ignore list (and when the extension is enabled), the extension sends **only the hostname** (`GET /v1/scan?host=<hostname>`) to the configured scanner service (`https://check-pqc-scanner.onrender.com` in release builds; `http://localhost:8080` in local development builds).
 - **What is never sent:** Full URLs, paths, query strings, cookies, page contents, form field labels, typed input values, uploaded files, and third-party subresource hostnames are **never** sent to the scanner.
 - **Skipped automatically without network requests:** `http://` pages (checked locally as unencrypted), `chrome://`, `file://`, `about:`, `localhost`, local/private network names (`.local`, `.lan`, `.internal`, `.home.arpa`), IP addresses, and sites in your ignore list.
 
@@ -32,7 +33,7 @@ Check PQC declares the Chrome `debugger` permission (`chrome.debugger` cannot be
 
 - **Zero persistent logs:** The Go scanner service does not write hostnames, client IP addresses, or query strings to application logs or disk.
 - **In-memory only:** Host scan results are cached in memory for up to 6 hours; per-client rate limiting hashes client IPs in memory using a per-process random salt. All scanner memory is cleared on restart.
-- **Hosting provider edge logs:** If the public scanner is hosted on a third-party PaaS (such as Render or Google Cloud Run), platform edge proxies may temporarily record HTTP request metadata outside the scanner container according to the host's retention policy. Update this section with the exact chosen host and its log-retention settings once deployed (`docs/11-DEPLOYMENT-AND-RELEASE.md` §2).
+- **Hosting provider edge logs:** The public scanner (`https://check-pqc-scanner.onrender.com`) is hosted on Render as a free web service. While the `check-pqc-scanner` container writes zero hostnames, query strings, or client IPs to application logs or disk, Render's platform edge proxy sits in front of the container and may temporarily record standard HTTP request metadata outside our container under Render's platform log-retention policy.
 
 ## 6. No Telemetry, Analytics, or Data Sale
 
