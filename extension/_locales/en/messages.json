@@ -1,0 +1,696 @@
+{
+  "ext_name": {
+    "message": "Check PQC: Post-Quantum Site Check",
+    "description": "Full extension name"
+  },
+  "ext_short_name": {
+    "message": "Check PQC",
+    "description": "Short extension name"
+  },
+  "ext_description": {
+    "message": "See whether sites support post-quantum key exchange (X25519MLKEM768) as observed by the Check PQC scanner.",
+    "description": "Extension description"
+  },
+  "ext_action_title": {
+    "message": "Check PQC — Post-Quantum Site Check",
+    "description": "Default browser action tooltip"
+  },
+  "verdict_pq_title": {
+    "message": "This site supports post-quantum key exchange",
+    "description": "Verdict heading when pq_hybrid is supported"
+  },
+  "verdict_pq_body": {
+    "message": "This site's server supports post-quantum hybrid key exchange (X25519MLKEM768), helping defend key exchange against future quantum decryption when your browser also supports it.",
+    "description": "Verdict body when pq_hybrid is supported"
+  },
+  "verdict_classical_title": {
+    "message": "No post-quantum key exchange yet",
+    "description": "Verdict heading when only classical key exchange is supported"
+  },
+  "verdict_classical_body": {
+    "message": "This site uses classical key exchange only. That's normal today, but anything you send could be recorded now and decrypted by a future quantum computer. Avoid entering long-term sensitive data (ID numbers, financial or health details) here if you can.",
+    "description": "Verdict body for classical-only site"
+  },
+  "verdict_no_tls_title": {
+    "message": "This page isn't encrypted",
+    "description": "Verdict heading when page has no TLS"
+  },
+  "verdict_no_tls_body": {
+    "message": "This page loads over plain HTTP or does not speak TLS, so anything you send can be read by others on the network. Don't enter sensitive information.",
+    "description": "Verdict body when page has no TLS"
+  },
+  "verdict_checking_title": {
+    "message": "Checking this site…",
+    "description": "Verdict heading while scan is in progress"
+  },
+  "verdict_checking_body": {
+    "message": "Checking whether this site's server supports X25519MLKEM768 key exchange.",
+    "description": "Verdict body while scan is in progress"
+  },
+  "verdict_unknown_title": {
+    "message": "Couldn't check this site",
+    "description": "Verdict heading when check failed or could not complete"
+  },
+  "verdict_unknown_body": {
+    "message": "We couldn't complete the check. This doesn't mean the site is unsafe or defective.",
+    "description": "Neutral verdict body when check failed"
+  },
+  "verdict_off_title": {
+    "message": "Check PQC is off here",
+    "description": "Verdict heading when extension is off for this tab"
+  },
+  "verdict_off_body": {
+    "message": "Check PQC did not send this page's hostname to the scanner.",
+    "description": "Default off body"
+  },
+  "off_reason_disabled": {
+    "message": "Reason: Check PQC is turned off in settings.",
+    "description": "Off reason when extension disabled"
+  },
+  "off_reason_ignored": {
+    "message": "Reason: this site is on your ignore list.",
+    "description": "Off reason when host ignored"
+  },
+  "off_reason_not_web": {
+    "message": "Reason: not an http or https web page (if this is a normal website opened before installing Check PQC, reload the tab once).",
+    "description": "Off reason for non-http(s) URLs or un-injected pre-install tabs"
+  },
+  "off_reason_local_or_private": {
+    "message": "Reason: local, private, or IP-address pages are never sent to the scanner.",
+    "description": "Off reason for localhost, private suffix, or IP literals"
+  },
+  "off_reason_ineligible": {
+    "message": "Reason: this host isn't eligible for scanning.",
+    "description": "Generic off reason for other ineligible hosts"
+  },
+  "meaning_summary": {
+    "message": "What this does and doesn't mean",
+    "description": "Collapsible explainer heading"
+  },
+  "meaning_does_label": {
+    "message": "Means:",
+    "description": "Label for what the check means"
+  },
+  "meaning_does_pq": {
+    "message": "The site's server accepted a connection offering only the hybrid post-quantum group X25519MLKEM768, as observed by our scanner.",
+    "description": "Meaning for pq_hybrid"
+  },
+  "meaning_does_classical": {
+    "message": "Our scanner observed that this site's server supports classical TLS key exchange only, not X25519MLKEM768.",
+    "description": "Meaning for classical"
+  },
+  "meaning_does_no_tls": {
+    "message": "This page loaded over plain HTTP, or port 443 did not respond with TLS.",
+    "description": "Meaning for no_tls"
+  },
+  "meaning_does_unknown": {
+    "message": "The scanner could not complete a check from its network vantage right now.",
+    "description": "Meaning for unknown/error/unreachable/blocked"
+  },
+  "meaning_does_off": {
+    "message": "No hostname lookup was sent to the scanner for this tab.",
+    "description": "Meaning for off state"
+  },
+  "meaning_doesnt_label": {
+    "message": "Doesn't mean:",
+    "description": "Label for what the check does not mean"
+  },
+  "meaning_doesnt_body": {
+    "message": "Check PQC shows what the server supports; it doesn't add encryption, guarantee trustworthiness, or check certificates (certificates are still classical everywhere today). Your own connection also needs an up-to-date browser.",
+    "description": "Limitations disclaimer"
+  },
+  "browser_heading": {
+    "message": "Browser check",
+    "description": "Browser readiness row label"
+  },
+  "browser_ready": {
+    "message": "Chrome $MAJOR$ — ready for PQ key exchange",
+    "description": "Browser readiness when Chrome >= 131",
+    "placeholders": {
+      "major": {
+        "content": "$1",
+        "example": "131"
+      }
+    }
+  },
+  "browser_outdated": {
+    "message": "Chrome $MAJOR$ — may be out of date (update Chrome)",
+    "description": "Browser readiness when Chrome < 131",
+    "placeholders": {
+      "major": {
+        "content": "$1",
+        "example": "129"
+      }
+    }
+  },
+  "browser_unknown": {
+    "message": "Can't tell (non-Chrome or unknown browser version)",
+    "description": "Browser readiness when browser is not standard Chrome"
+  },
+  "details_summary": {
+    "message": "Connection details",
+    "description": "Details collapsible heading"
+  },
+  "detail_tls_version": {
+    "message": "TLS version",
+    "description": "Details table row"
+  },
+  "detail_kex_group": {
+    "message": "Key exchange group",
+    "description": "Details table row"
+  },
+  "detail_certificate": {
+    "message": "Certificate",
+    "description": "Details table row"
+  },
+  "detail_cert_classical_label": {
+    "message": "classical — expected today",
+    "description": "Label clarifying all certificates are classical"
+  },
+  "detail_last_checked": {
+    "message": "Last checked",
+    "description": "Details table row"
+  },
+  "detail_source": {
+    "message": "Source",
+    "description": "Details table row"
+  },
+  "detail_none": {
+    "message": "—",
+    "description": "Empty detail value"
+  },
+  "action_rescan": {
+    "message": "Rescan",
+    "description": "Rescan button label"
+  },
+  "action_try_again": {
+    "message": "Try again",
+    "description": "Retry button label when unknown"
+  },
+  "rescan_throttled": {
+    "message": "Wait a few seconds before rescanning again.",
+    "description": "Message when rescan is throttled"
+  },
+  "source_scanner": {
+    "message": "Scanner",
+    "description": "Result source label for live scanner"
+  },
+  "source_cache": {
+    "message": "Local cache",
+    "description": "Result source label for local cache"
+  },
+  "source_local_no_tls": {
+    "message": "Local check (HTTP)",
+    "description": "Result source label for plain HTTP"
+  },
+  "time_just_now": {
+    "message": "just now",
+    "description": "Relative time under 1 minute"
+  },
+  "time_minutes_ago": {
+    "message": "$COUNT$ min ago",
+    "description": "Relative time in minutes",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$COUNT$ h ago",
+    "description": "Relative time in hours",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "badge_tooltip_pq": {
+    "message": "Check PQC: $HOST$ supports post-quantum key exchange (X25519MLKEM768)",
+    "description": "Badge tooltip for pq_hybrid",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "badge_tooltip_classical": {
+    "message": "Check PQC: $HOST$ uses classical key exchange only",
+    "description": "Badge tooltip for classical",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "badge_tooltip_no_tls": {
+    "message": "Check PQC: $HOST$ is not encrypted (no HTTPS)",
+    "description": "Badge tooltip for no_tls",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "badge_tooltip_checking": {
+    "message": "Check PQC: Checking $HOST$…",
+    "description": "Badge tooltip while checking",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "badge_tooltip_unknown": {
+    "message": "Check PQC: Couldn't check $HOST$",
+    "description": "Badge tooltip when unknown",
+    "placeholders": {
+      "host": { "content": "$1" }
+    }
+  },
+  "badge_tooltip_off": {
+    "message": "Check PQC: Off for this page",
+    "description": "Badge tooltip when off"
+  },
+  "footer_scope_note": {
+    "message": "Check PQC · Key exchange only · No tracking",
+    "description": "Popup footer note"
+  },
+  "banner_classical_title": {
+    "message": "Long-term sensitive data ahead",
+    "description": "Warning banner title on classical-only site"
+  },
+  "banner_classical_body": {
+    "message": "This site doesn't support post-quantum key exchange yet. Information you enter here could be recorded now and read later by a future quantum computer. If this is an ID number, card, health, or identity-document detail, consider whether you need to share it here.",
+    "description": "Warning banner body on classical-only site"
+  },
+  "banner_no_tls_title": {
+    "message": "This page isn't encrypted",
+    "description": "Warning banner title on unencrypted site"
+  },
+  "banner_no_tls_body": {
+    "message": "Anything you enter here can be read by others on the network.",
+    "description": "Warning banner body on unencrypted site"
+  },
+  "banner_btn_dismiss": {
+    "message": "Dismiss",
+    "description": "Dismiss banner for this page load"
+  },
+  "banner_btn_mute_site": {
+    "message": "Don't warn on this site",
+    "description": "Mute warnings for this hostname"
+  },
+  "banner_btn_why": {
+    "message": "Why am I seeing this?",
+    "description": "Toggle banner explanation"
+  },
+  "banner_why_body": {
+    "message": "Check PQC noticed a field label or attribute that often collects long-term sensitive data, and our scanner observed that this site's server does not support X25519MLKEM768 key exchange. Nothing you type is ever read or sent.",
+    "description": "Calm explanation inside warning banner"
+  },
+  "action_ignore_site": {
+    "message": "Ignore this site",
+    "description": "Button to add current site to ignore list"
+  },
+  "action_turn_on_here": {
+    "message": "Turn on here",
+    "description": "Button to remove current site from ignore list"
+  },
+  "action_settings": {
+    "message": "Settings",
+    "description": "Open options page"
+  },
+  "action_copy": {
+    "message": "Copy snippet",
+    "description": "Copy fix guide snippet"
+  },
+  "action_copied": {
+    "message": "Copied",
+    "description": "Confirmation after copying snippet"
+  },
+  "action_copy_failed": {
+    "message": "Could not copy",
+    "description": "Fallback when clipboard write fails"
+  },
+  "action_add": {
+    "message": "Add",
+    "description": "Add host button"
+  },
+  "action_remove": {
+    "message": "Remove",
+    "description": "Remove host button"
+  },
+  "fix_guides_summary": {
+    "message": "For site owners",
+    "description": "Collapsed fix guide heading"
+  },
+  "fix_guides_verify_note": {
+    "message": "Verify directives and OpenSSL/Go versions against your server's current documentation.",
+    "description": "Reminder note under fix guide snippet"
+  },
+  "weekly_heading": {
+    "message": "This week",
+    "description": "Weekly score card heading"
+  },
+  "weekly_summary_text": {
+    "message": "$PCT$% of your page loads this week were on sites supporting PQ key exchange",
+    "description": "Weekly score summary",
+    "placeholders": {
+      "pct": { "content": "$1", "example": "72" }
+    }
+  },
+  "weekly_bar_alt": {
+    "message": "$PCT$ percent across $TOTAL$ checked page loads this week",
+    "description": "Screen reader alternative for weekly progress bar",
+    "placeholders": {
+      "pct": { "content": "$1", "example": "72" },
+      "total": { "content": "$2", "example": "18" }
+    }
+  },
+  "footer_privacy": {
+    "message": "Privacy",
+    "description": "Popup footer privacy link"
+  },
+  "footer_help": {
+    "message": "Help",
+    "description": "Popup footer help link"
+  },
+  "options_page_title": {
+    "message": "Check PQC — Settings",
+    "description": "Options page title"
+  },
+  "options_heading": {
+    "message": "Check PQC Settings",
+    "description": "Options h1 heading"
+  },
+  "options_subheading": {
+    "message": "All settings and counts stay on your device.",
+    "description": "Options subtitle"
+  },
+  "options_saved": {
+    "message": "Settings saved and applied.",
+    "description": "Live status confirmation"
+  },
+  "options_sec_general": {
+    "message": "General",
+    "description": "Options section"
+  },
+  "options_enable_ext": {
+    "message": "Enable Check PQC",
+    "description": "Enable checkbox"
+  },
+  "options_show_badge": {
+    "message": "Show status badge on the toolbar icon",
+    "description": "Badge checkbox"
+  },
+  "options_sec_warnings": {
+    "message": "Sensitive-data warnings",
+    "description": "Options section"
+  },
+  "options_warn_sensitive": {
+    "message": "Warn before sharing long-term sensitive data on sites without post-quantum key exchange",
+    "description": "Warn sensitive checkbox"
+  },
+  "options_sensitivity_label": {
+    "message": "Detection sensitivity",
+    "description": "Sensitivity dropdown label"
+  },
+  "options_sensitivity_strict": {
+    "message": "Strict (warn on weaker clues)",
+    "description": "Strict sensitivity option"
+  },
+  "options_sensitivity_balanced": {
+    "message": "Balanced (recommended)",
+    "description": "Balanced sensitivity option"
+  },
+  "options_sensitivity_relaxed": {
+    "message": "Relaxed (warn only on strong matches)",
+    "description": "Relaxed sensitivity option"
+  },
+  "options_warn_passwords": {
+    "message": "Also warn on password fields (off by default — passwords can be rotated)",
+    "description": "Password warning checkbox"
+  },
+  "options_sec_sites": {
+    "message": "Sites",
+    "description": "Options section"
+  },
+  "options_ignored_heading": {
+    "message": "Ignored sites",
+    "description": "Ignored list heading"
+  },
+  "options_ignored_desc": {
+    "message": "Check PQC stays off on these hostnames and never sends them to the scanner.",
+    "description": "Ignored list description"
+  },
+  "options_muted_heading": {
+    "message": "Muted warning sites",
+    "description": "Muted list heading"
+  },
+  "options_muted_desc": {
+    "message": "The toolbar badge still updates, but the sensitive-data warning banner is suppressed.",
+    "description": "Muted list description"
+  },
+  "options_host_placeholder": {
+    "message": "example.com",
+    "description": "Hostname input placeholder"
+  },
+  "options_list_empty": {
+    "message": "No sites added.",
+    "description": "Empty host list placeholder"
+  },
+  "options_invalid_host": {
+    "message": "Enter a valid public hostname (for example, example.com). Local, private, and IP addresses are already skipped.",
+    "description": "Invalid host validation message"
+  },
+  "options_list_full": {
+    "message": "Maximum list size reached (1000 sites).",
+    "description": "List size cap message"
+  },
+  "options_sec_data": {
+    "message": "Data stored on this device",
+    "description": "Data section heading"
+  },
+  "options_data_summary": {
+    "message": "Cached host results: $CACHE$ · Weekly counter weeks: $WEEKS$ · Ignored sites: $IGNORED$ · Muted warning sites: $MUTED$",
+    "description": "Data summary counts",
+    "placeholders": {
+      "cache": { "content": "$1" },
+      "weeks": { "content": "$2" },
+      "ignored": { "content": "$3" },
+      "muted": { "content": "$4" }
+    }
+  },
+  "options_data_privacy_note": {
+    "message": "Weekly counters store aggregate status counts per ISO week only (no hostnames). Nothing you type is ever stored or sent.",
+    "description": "Privacy reminder in Data section"
+  },
+  "options_clear_cache": {
+    "message": "Clear scan cache",
+    "description": "Clear cache button"
+  },
+  "options_clear_counters": {
+    "message": "Clear weekly counters",
+    "description": "Clear counters button"
+  },
+  "options_cache_cleared": {
+    "message": "Local scan cache cleared.",
+    "description": "Cache cleared confirmation"
+  },
+  "options_counters_cleared": {
+    "message": "Weekly counters cleared.",
+    "description": "Counters cleared confirmation"
+  },
+  "options_sec_about": {
+    "message": "About & Privacy",
+    "description": "About section heading"
+  },
+  "options_about_version": {
+    "message": "Version $VER$ — Check PQC checks TLS 1.3 X25519MLKEM768 key exchange support only. Certificates remain classical everywhere today.",
+    "description": "About version and scope",
+    "placeholders": {
+      "ver": { "content": "$1" }
+    }
+  },
+  "options_about_privacy": {
+    "message": "Check PQC sends only the hostname of eligible https pages to the configured scanner. It uses no analytics, cookies, or remote logging, and never adds encryption or modifies traffic.",
+    "description": "About privacy summary"
+  },
+  "options_open_onboarding": {
+    "message": "View intro guide",
+    "description": "Button to reopen onboarding"
+  },
+  "onboarding_page_title": {
+    "message": "Welcome to Check PQC: Post-Quantum Site Check",
+    "description": "Onboarding page title"
+  },
+  "onboarding_subtitle": {
+    "message": "Visibility into post-quantum key exchange — calm, honest, and local-first.",
+    "description": "Onboarding subtitle"
+  },
+  "onboarding_step1_title": {
+    "message": "What Check PQC does",
+    "description": "Onboarding step 1 title"
+  },
+  "onboarding_step1_body": {
+    "message": "Check PQC shows whether a site's server supports post-quantum hybrid key exchange (X25519MLKEM768) and warns you just before entering long-term sensitive data on sites that don't.",
+    "description": "Onboarding step 1 body"
+  },
+  "onboarding_step1_note": {
+    "message": "Check PQC shows you; it doesn't add encryption, modify traffic, or block submissions. Certificates are still classical everywhere today.",
+    "description": "Onboarding step 1 limitation note"
+  },
+  "onboarding_step2_title": {
+    "message": "What it sees and sends",
+    "description": "Onboarding step 2 title"
+  },
+  "onboarding_step2_body": {
+    "message": "Only the site's hostname (on eligible HTTPS pages) is sent to our scanner for a TLS handshake check; nothing you type is ever read or sent, and there is no tracking.",
+    "description": "Onboarding step 2 body"
+  },
+  "onboarding_step2_perm": {
+    "message": "Permissions note: \"read and change data on all sites\" lets the content script read the site's hostname, inspect form labels before you type, and show the warning banner (it never reads typed values); \"debugger\" is used only if you click Start in Deep analysis.",
+    "description": "Concise permission explanation covering content script and debugger"
+  },
+  "onboarding_step3_title": {
+    "message": "Quick settings",
+    "description": "Onboarding step 3 title"
+  },
+  "onboarding_start_btn": {
+    "message": "Start",
+    "description": "Onboarding finish button"
+  },
+  "onboarding_done_msg": {
+    "message": "Settings saved. You can close this tab and browse normally.",
+    "description": "Confirmation after clicking Start"
+  },
+  "action_deep_analysis": {
+    "message": "Deep analysis",
+    "description": "Open developer deep analysis page"
+  },
+  "deep_page_title": {
+    "message": "Check PQC — Deep Analysis (Developer Mode)",
+    "description": "Deep analysis page title"
+  },
+  "deep_heading": {
+    "message": "Deep analysis (developer mode)",
+    "description": "Deep analysis h1 heading"
+  },
+  "deep_subtitle": {
+    "message": "Inspect actual per-origin TLS key exchange groups negotiated by Chrome on the active tab.",
+    "description": "Deep analysis subtitle"
+  },
+  "deep_banner_notice": {
+    "message": "Chrome will show a \"debugging this browser\" banner on the inspected tab while analysis runs. All processing and exports stay on your device; only origins (never full URLs or paths) are kept.",
+    "description": "Explainer about Chrome debugger banner and local privacy"
+  },
+  "deep_limits_note": {
+    "message": "Notes: Cached responses carry no TLS handshake data (counted as n/a). First/third-party labels use a lightweight registrable-domain heuristic, so some regional multi-level suffixes may be labelled as third party.",
+    "description": "Limitations note for cached responses and eTLD+1 heuristic"
+  },
+  "deep_btn_start": {
+    "message": "Start",
+    "description": "Start deep analysis"
+  },
+  "deep_btn_stop": {
+    "message": "Stop",
+    "description": "Stop deep analysis"
+  },
+  "deep_btn_reload": {
+    "message": "Reload page",
+    "description": "Reload analysed tab"
+  },
+  "deep_btn_clear": {
+    "message": "Clear",
+    "description": "Clear captured origins"
+  },
+  "deep_clear_on_nav": {
+    "message": "Clear on navigation",
+    "description": "Checkbox to clear capture when navigating"
+  },
+  "deep_summary_heading": {
+    "message": "Capture summary",
+    "description": "Accessible summary heading"
+  },
+  "deep_summary_counts": {
+    "message": "$ORIGINS$ origins · $PQ$ PQ · $CLASSICAL$ classical · $NOTLS$ no TLS",
+    "description": "Summary strip counts",
+    "placeholders": {
+      "origins": { "content": "$1" },
+      "pq": { "content": "$2" },
+      "classical": { "content": "$3" },
+      "notls": { "content": "$4" }
+    }
+  },
+  "deep_summary_pcts": {
+    "message": "PQ share: $REQPCT$% of checked requests · $BYTESPCT$% of bytes ($NA$ cached/n/a excluded)",
+    "description": "Summary percentages",
+    "placeholders": {
+      "reqpct": { "content": "$1" },
+      "bytespct": { "content": "$2" },
+      "na": { "content": "$3" }
+    }
+  },
+  "deep_records_capped": {
+    "message": "Record cap reached (5,000 requests); showing totals.",
+    "description": "Cap indicator"
+  },
+  "deep_filter_third": {
+    "message": "Third-party only",
+    "description": "Third-party filter checkbox"
+  },
+  "deep_filter_classical": {
+    "message": "Classical only",
+    "description": "Classical filter checkbox"
+  },
+  "deep_search_placeholder": {
+    "message": "Filter by origin…",
+    "description": "Origin search input"
+  },
+  "deep_export_label": {
+    "message": "Export:",
+    "description": "Export menu label"
+  },
+  "deep_table_heading": {
+    "message": "Per-origin TLS breakdown",
+    "description": "Accessible table heading"
+  },
+  "deep_col_origin": { "message": "Origin", "description": "Table column" },
+  "deep_col_party": { "message": "Party", "description": "Table column" },
+  "deep_col_requests": { "message": "Requests", "description": "Table column" },
+  "deep_col_bytes": { "message": "Bytes", "description": "Table column" },
+  "deep_col_tls": { "message": "TLS", "description": "Table column" },
+  "deep_col_groups": { "message": "Key exchange", "description": "Table column" },
+  "deep_col_status": { "message": "Status", "description": "Table column" },
+  "deep_party_first": { "message": "1st", "description": "First party label" },
+  "deep_party_third": { "message": "3rd", "description": "Third party label" },
+  "deep_empty_state": {
+    "message": "No requests captured yet. Click Start and reload the tab to capture TLS handshakes.",
+    "description": "Empty capture message"
+  },
+  "deep_status_active": {
+    "message": "Capturing live network handshakes on $ORIGIN$",
+    "description": "Active status message",
+    "placeholders": {
+      "origin": { "content": "$1" }
+    }
+  },
+  "deep_status_cancelled": {
+    "message": "Debugging was cancelled.",
+    "description": "Status when user dismissed Chrome debugger banner"
+  },
+  "deep_status_idle_stopped": {
+    "message": "Stopped automatically after 10 minutes of inactivity.",
+    "description": "Status on idle timeout"
+  },
+  "deep_err_already_attached": {
+    "message": "Another debugger is attached to this tab (close DevTools or retry).",
+    "description": "Error when attach fails due to existing debugger"
+  },
+  "deep_err_restricted": {
+    "message": "Cannot inspect restricted browser or extension pages.",
+    "description": "Error on chrome:// or Web Store pages"
+  },
+  "deep_err_already_running": {
+    "message": "Deep analysis is already running on another tab. Stop it first.",
+    "description": "Error when another capture is active"
+  },
+  "deep_err_attach_failed": {
+    "message": "Could not attach debugger to the selected tab.",
+    "description": "Generic attach failure"
+  }
+}

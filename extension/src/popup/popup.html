@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check PQC</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <img
+          id="state-icon"
+          class="state-icon"
+          src="../../assets/icons/off-48.png"
+          width="36"
+          height="36"
+          alt=""
+        />
+        <div class="header-text">
+          <h1 id="verdict-title" class="verdict-title"></h1>
+          <p id="host-name" class="host-name" hidden></p>
+        </div>
+        <span id="state-pill" class="state-pill" hidden></span>
+      </header>
+
+      <section class="verdict-section" aria-labelledby="verdict-title">
+        <p id="verdict-body" class="verdict-body"></p>
+        <p id="off-reason" class="off-reason" hidden></p>
+      </section>
+
+      <div class="actions">
+        <button id="rescan-btn" type="button" class="btn-primary"></button>
+        <button id="ignore-btn" type="button" class="btn-secondary" hidden></button>
+        <button id="settings-btn" type="button" class="btn-secondary"></button>
+      </div>
+      <p id="action-note" class="action-note" role="status" aria-live="polite" hidden></p>
+
+      <section class="browser-row" aria-labelledby="browser-heading">
+        <span id="browser-heading" class="browser-label"></span>
+        <span id="browser-value" class="browser-value"></span>
+      </section>
+
+      <details id="meaning-details" class="disclosure">
+        <summary id="meaning-summary" class="disclosure-summary"></summary>
+        <div class="disclosure-body">
+          <p>
+            <strong id="meaning-does-label"></strong>
+            <span id="meaning-does-body"></span>
+          </p>
+          <p>
+            <strong id="meaning-doesnt-label"></strong>
+            <span id="meaning-doesnt-body"></span>
+          </p>
+        </div>
+      </details>
+
+      <details id="conn-details" class="disclosure">
+        <summary id="details-summary" class="disclosure-summary"></summary>
+        <dl class="details-grid">
+          <dt id="dt-tls"></dt>
+          <dd id="dd-tls"></dd>
+
+          <dt id="dt-kex"></dt>
+          <dd id="dd-kex"></dd>
+
+          <dt id="dt-cert"></dt>
+          <dd id="dd-cert"></dd>
+
+          <dt id="dt-checked"></dt>
+          <dd id="dd-checked"></dd>
+
+          <dt id="dt-source"></dt>
+          <dd id="dd-source"></dd>
+        </dl>
+      </details>
+
+      <details id="fix-guides-details" class="disclosure" hidden>
+        <summary id="fix-guides-summary" class="disclosure-summary"></summary>
+        <div class="disclosure-body">
+          <div id="fix-guide-tabs" class="guide-tabs" role="tablist"></div>
+          <div id="fix-guide-panel" class="guide-panel" role="tabpanel">
+            <p id="fix-guide-title" class="guide-title"></p>
+            <p id="fix-guide-note" class="guide-note"></p>
+            <pre class="guide-code"><code id="fix-guide-snippet"></code></pre>
+            <div class="guide-actions">
+              <button id="fix-copy-btn" type="button" class="btn-secondary"></button>
+              <span id="fix-copy-status" class="action-note" role="status" aria-live="polite" hidden></span>
+            </div>
+            <p id="fix-verify-note" class="verify-note"></p>
+          </div>
+        </div>
+      </details>
+
+      <section id="weekly-section" class="weekly-card" aria-labelledby="weekly-heading" hidden>
+        <h2 id="weekly-heading" class="weekly-heading"></h2>
+        <p id="weekly-text" class="weekly-text"></p>
+        <div
+          id="weekly-bar"
+          class="weekly-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="weekly-bar-fill" class="weekly-bar-fill"></div>
+        </div>
+        <span id="weekly-bar-alt" class="sr-only"></span>
+      </section>
+
+      <div class="actions">
+        <button id="deep-btn" type="button" class="btn-secondary"></button>
+      </div>
+
+      <footer class="footer">
+        <button id="footer-privacy-btn" type="button" class="link-btn"></button>
+        <span aria-hidden="true">·</span>
+        <button id="footer-help-btn" type="button" class="link-btn"></button>
+        <span aria-hidden="true">·</span>
+        <span id="footer-version"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

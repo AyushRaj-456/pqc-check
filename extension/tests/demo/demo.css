@@ -1,0 +1,51 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 16px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+form,
+section {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #f8fafc;
+  cursor: pointer;
+  font: inherit;
+}
+
+.note {
+  background: #f8fafc;
+  border-left: 4px solid #64748b;
+  padding: 10px 12px;
+}

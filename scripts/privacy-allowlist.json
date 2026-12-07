@@ -1,0 +1,18 @@
+{
+  "exceptions": [
+    {
+      "file": "src/content/banner.js",
+      "rule": "input/key/paste/change listener",
+      "maxOccurrences": 1,
+      "requiredCodePattern": "event\\.isTrusted && event\\.key === \"Escape\"",
+      "reason": "Esc-to-dismiss accessibility handler attached only while the warning banner is open; inspects event.key === 'Escape' only."
+    },
+    {
+      "file": "src/popup/popup.js",
+      "rule": "fetch call",
+      "maxOccurrences": 1,
+      "requiredCodePattern": "fetch\\(chrome\\.runtime\\.getURL\\(\"data/fix-guides\\.json\"\\)\\)",
+      "reason": "Reads static bundled extension/data/fix-guides.json locally via chrome.runtime.getURL; makes no network request."
+    }
+  ]
+}

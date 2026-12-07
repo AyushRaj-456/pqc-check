@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sensitive Forms Demo — Check PQC</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Sensitive &amp; Look-Alike Fields (Fake Labels Only)</h1>
+      <p><a href="index.html">Back to demo index</a></p>
+
+      <form>
+        <h2>Should Trigger Banner (on classical / no-TLS)</h2>
+        <label for="demo-aadhaar">12-digit Aadhaar Number (fake test field)</label>
+        <input id="demo-aadhaar" name="aadhaar_no" type="text" inputmode="numeric" maxlength="12" placeholder="0000 0000 0000" />
+
+        <label for="demo-pan">PAN Number</label>
+        <input id="demo-pan" name="panNumber" type="text" pattern="[A-Z]{5}[0-9]{4}[A-Z]" placeholder="ABCDE1234F" />
+
+        <label for="demo-card">Card Number</label>
+        <input id="demo-card" name="card_number" autocomplete="cc-number" type="text" inputmode="numeric" maxlength="19" />
+
+        <label for="demo-cvv">CVV</label>
+        <input id="demo-cvv" name="cvv" autocomplete="cc-csc" type="text" maxlength="4" />
+
+        <label for="demo-mrn">Medical Record Number (MRN)</label>
+        <input id="demo-mrn" name="mrn" type="text" />
+      </form>
+
+      <form>
+        <h2>Should NOT Trigger Banner (Negative Look-Alikes)</h2>
+        <label for="demo-search">Search by User ID</label>
+        <input id="demo-search" name="search_id" type="search" placeholder="Search ID" />
+
+        <label for="demo-order">Order ID</label>
+        <input id="demo-order" name="order_id" type="text" />
+
+        <label for="demo-coupon">Promo / Coupon Code</label>
+        <input id="demo-coupon" name="coupon_code" type="text" />
+
+        <label for="demo-otp">One-Time OTP</label>
+        <input id="demo-otp" name="otp" type="text" maxlength="6" />
+
+        <label for="demo-bcard">Business Card Title</label>
+        <input id="demo-bcard" name="business_card" type="text" />
+      </form>
+    </main>
+  </body>
+</html>

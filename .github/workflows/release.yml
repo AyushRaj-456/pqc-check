@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-extension:
+    name: Build, verify, and package extension release ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Go
+        uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36d1fcb99157228 # v5.4.0
+        with:
+          go-version-file: scanner/go.mod
+          cache-dependency-path: scanner/go.sum
+
+      - name: Verify Go scanner and report modules
+        run: |
+          (cd scanner && go vet ./... && go test -race ./...)
+          (cd report && go vet ./... && go test -race ./... && go run ./cmd/report --dry-run --seeds seeds/sample-test.csv)
+
+      - name: Set up Node.js
+        uses: actions/setup-node@cdca7365955ff42e72ea4f32e685e4fb3c8f3a28 # v4.3.0
+        with:
+          node-version: "22"
+
+      - name: Run extension unit tests
+        run: node --test extension/tests/*.test.js
+
+      - name: Run privacy, policy, build, and zip package
+        run: |
+          node scripts/check-privacy.mjs --dir extension --check-policy
+          node scripts/build.mjs
+          node scripts/check-privacy.mjs --dir dist --release --check-policy
+          node scripts/package.mjs
+
+      - name: Verify release ZIP matches manifest version
+        run: |
+          VERSION=$(node -e "console.log(JSON.parse(require('fs').readFileSync('dist/manifest.json','utf8')).version)")
+          test -f "release/check-pqc-${VERSION}.zip"
+
+      - name: Attach release ZIP to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@3d0d9888cb7fd7b750713d6e236d1fcb99157228 # v2.2.2
+        with:
+          files: release/check-pqc-*.zip

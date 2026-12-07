@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check PQC Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <img src="../../assets/icons/pq-48.png" width="36" height="36" alt="" />
+        <div>
+          <h1 id="opt-heading"></h1>
+          <p id="opt-subheading" class="muted"></p>
+        </div>
+      </header>
+
+      <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+      <section class="card" aria-labelledby="sec-general">
+        <h2 id="sec-general"></h2>
+        <label class="toggle-row">
+          <input id="opt-enabled" type="checkbox" />
+          <span id="lbl-enabled"></span>
+        </label>
+        <label class="toggle-row">
+          <input id="opt-badge" type="checkbox" />
+          <span id="lbl-badge"></span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="sec-warnings">
+        <h2 id="sec-warnings"></h2>
+        <label class="toggle-row">
+          <input id="opt-warn-sensitive" type="checkbox" />
+          <span id="lbl-warn-sensitive"></span>
+        </label>
+
+        <div class="field-row">
+          <label id="lbl-sensitivity" for="opt-sensitivity"></label>
+          <select id="opt-sensitivity">
+            <option id="opt-sens-strict" value="strict"></option>
+            <option id="opt-sens-balanced" value="balanced"></option>
+            <option id="opt-sens-relaxed" value="relaxed"></option>
+          </select>
+        </div>
+
+        <label class="toggle-row">
+          <input id="opt-warn-passwords" type="checkbox" />
+          <span id="lbl-warn-passwords"></span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="sec-sites">
+        <h2 id="sec-sites"></h2>
+
+        <div class="list-block">
+          <h3 id="sub-ignored"></h3>
+          <p id="desc-ignored" class="muted"></p>
+          <form id="form-ignored" class="add-form" novalidate>
+            <label id="lbl-add-ignored" class="sr-only" for="input-ignored"></label>
+            <input id="input-ignored" type="text" autocomplete="off" />
+            <button id="btn-add-ignored" type="submit" class="btn-primary"></button>
+          </form>
+          <p id="err-ignored" class="error-text" role="alert" hidden></p>
+          <ul id="list-ignored" class="host-list"></ul>
+          <p id="empty-ignored" class="muted" hidden></p>
+        </div>
+
+        <div class="list-block">
+          <h3 id="sub-muted"></h3>
+          <p id="desc-muted" class="muted"></p>
+          <form id="form-muted" class="add-form" novalidate>
+            <label id="lbl-add-muted" class="sr-only" for="input-muted"></label>
+            <input id="input-muted" type="text" autocomplete="off" />
+            <button id="btn-add-muted" type="submit" class="btn-primary"></button>
+          </form>
+          <p id="err-muted" class="error-text" role="alert" hidden></p>
+          <ul id="list-muted" class="host-list"></ul>
+          <p id="empty-muted" class="muted" hidden></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec-data">
+        <h2 id="sec-data"></h2>
+        <p id="data-summary" class="summary-box"></p>
+        <p id="data-privacy-note" class="muted"></p>
+        <div class="button-row">
+          <button id="btn-clear-cache" type="button" class="btn-secondary"></button>
+          <button id="btn-clear-counters" type="button" class="btn-secondary"></button>
+        </div>
+      </section>
+
+      <section id="about" class="card" aria-labelledby="sec-about">
+        <h2 id="sec-about"></h2>
+        <p id="about-version"></p>
+        <p id="about-privacy" class="muted"></p>
+        <div class="button-row">
+          <button id="btn-open-onboarding" type="button" class="btn-secondary"></button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="opt-footer"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

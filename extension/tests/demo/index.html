@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Check PQC — Local Demo Pages (Non-Shipped)</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Check PQC — Local Test Forms</h1>
+      <p class="note">
+        Non-shipped test pages with fake placeholder labels only. Serve via a local
+        HTTP/HTTPS server using a non-localhost test hostname (e.g.
+        <code>demo.example.test</code> is blocked by host rules, so use a local TLS
+        test server or hosts-file domain) to exercise banner behaviour.
+      </p>
+      <ul>
+        <li><a href="sensitive.html">Sensitive forms (Aadhaar, PAN, Card/CVV, Health + look-alikes)</a></li>
+        <li><a href="login.html">Normal login form (username + password)</a></li>
+        <li><a href="newsletter.html">Newsletter signup form (email + name)</a></li>
+        <li><a href="spa-multistep.html">Multi-step SPA form (dynamic DOM insertion)</a></li>
+        <li><a href="upload-kyc.html">File upload: ID Proof vs Avatar</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+category,name,hostname,source_url,retrieved_on
+sample_test,Cloudflare (sample test),cloudflare.com,https://www.cloudflare.com/,2026-12-05
+sample_test,Example Domain (sample test),example.com,https://www.iana.org/domains/reserved,2026-12-05
+sample_test,IANA (sample test),iana.org,https://www.iana.org/,2026-12-05

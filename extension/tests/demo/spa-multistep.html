@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Multi-Step SPA Form Demo — Check PQC</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Multi-Step SPA Form</h1>
+      <p><a href="index.html">Back to demo index</a></p>
+      <form id="spa-form">
+        <div id="step-1">
+          <h2>Step 1: Basic Info</h2>
+          <label for="spa-city">City</label>
+          <input id="spa-city" name="city" type="text" />
+          <button id="next-step-btn" type="button">Continue to Step 2</button>
+        </div>
+        <div id="step-2-host"></div>
+      </form>
+    </main>
+    <script src="spa.js"></script>
+  </body>
+</html>

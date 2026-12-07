@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to Check PQC: Post-Quantum Site Check</title>
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <img src="../../assets/icons/pq-128.png" width="52" height="52" alt="" />
+        <div>
+          <h1 id="ob-title"></h1>
+          <p id="ob-subtitle" class="muted"></p>
+        </div>
+      </header>
+
+      <section class="step-card" aria-labelledby="step1-title">
+        <span id="step1-num" class="step-badge">1</span>
+        <div>
+          <h2 id="step1-title"></h2>
+          <p id="step1-body"></p>
+          <p id="step1-note" class="note"></p>
+        </div>
+      </section>
+
+      <section class="step-card" aria-labelledby="step2-title">
+        <span id="step2-num" class="step-badge">2</span>
+        <div>
+          <h2 id="step2-title"></h2>
+          <p id="step2-body"></p>
+          <p id="step2-perm" class="perm-box"></p>
+        </div>
+      </section>
+
+      <section class="step-card" aria-labelledby="step3-title">
+        <span id="step3-num" class="step-badge">3</span>
+        <div class="step3-content">
+          <h2 id="step3-title"></h2>
+
+          <label class="toggle-row">
+            <input id="ob-warn-sensitive" type="checkbox" />
+            <span id="ob-lbl-warn"></span>
+          </label>
+
+          <div class="field-row">
+            <label id="ob-lbl-sens" for="ob-sensitivity"></label>
+            <select id="ob-sensitivity">
+              <option id="ob-sens-strict" value="strict"></option>
+              <option id="ob-sens-balanced" value="balanced"></option>
+              <option id="ob-sens-relaxed" value="relaxed"></option>
+            </select>
+          </div>
+
+          <label class="toggle-row">
+            <input id="ob-warn-passwords" type="checkbox" />
+            <span id="ob-lbl-passwords"></span>
+          </label>
+
+          <div class="actions">
+            <button id="ob-start-btn" type="button" class="btn-primary"></button>
+            <span id="ob-status" class="status-text" role="status" aria-live="polite" hidden></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="ob-footer"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

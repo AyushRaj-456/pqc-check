@@ -1,0 +1,51 @@
+# Google Cloud Run Knative service template for Check PQC Go scanner.
+# Replace IMAGE_URI with your built container image (e.g. from Artifact Registry).
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: check-pqc-scanner
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      containerConcurrency: 32
+      timeoutSeconds: 20
+      containers:
+        - image: IMAGE_URI
+          ports:
+            - containerPort: 8080
+          env:
+            - name: TRUSTED_PROXY
+              value: "true"
+            - name: RATE_PER_MIN
+              value: "30"
+            - name: RATE_BURST
+              value: "10"
+            - name: MAX_CONCURRENT_SCANS
+              value: "32"
+            - name: CACHE_ENTRIES
+              value: "10000"
+            - name: SCAN_TIMEOUT_SECONDS
+              value: "10"
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 30
+            timeoutSeconds: 3
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3

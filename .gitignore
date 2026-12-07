@@ -1,0 +1,36 @@
+# Binaries and build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+scanner/scanner
+scanner/bin/
+report/report
+report/out/
+
+# Extension build & release outputs
+dist/
+release/
+*.zip
+
+# Node / Playwright (dev-only)
+node_modules/
+playwright-report/
+test-results/
+
+# Environment & local overrides
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local reference docs archive
+check-pqc-docs/

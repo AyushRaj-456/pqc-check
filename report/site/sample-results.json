@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-05T10:00:00Z",
+    "scannerVersion": "0.1.0-sample",
+    "goVersion": "go1.27.4",
+    "vantage": "sample-preview (synthetic fixture — run report CLI for real measurements)",
+    "runs": 3
+  },
+  "rows": [
+    {
+      "category": "sample_test",
+      "name": "Cloudflare (sample test)",
+      "hostname": "cloudflare.com",
+      "status": "pq_hybrid",
+      "tlsVersion": "TLS1.3",
+      "kexGroup": "X25519MLKEM768",
+      "runs": [
+        { "at": "2026-12-03T10:00:00Z", "status": "pq_hybrid", "tlsVersion": "TLS1.3", "kexGroup": "X25519MLKEM768" },
+        { "at": "2026-12-04T10:00:00Z", "status": "pq_hybrid", "tlsVersion": "TLS1.3", "kexGroup": "X25519MLKEM768" },
+        { "at": "2026-12-05T10:00:00Z", "status": "pq_hybrid", "tlsVersion": "TLS1.3", "kexGroup": "X25519MLKEM768" }
+      ],
+      "source_url": "https://www.cloudflare.com/",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "category": "sample_test",
+      "name": "Example Domain (sample test)",
+      "hostname": "example.com",
+      "status": "classical",
+      "tlsVersion": "TLS1.3",
+      "kexGroup": "X25519",
+      "runs": [
+        { "at": "2026-12-03T10:00:00Z", "status": "classical", "tlsVersion": "TLS1.3", "kexGroup": "X25519" },
+        { "at": "2026-12-04T10:00:00Z", "status": "classical", "tlsVersion": "TLS1.3", "kexGroup": "X25519" },
+        { "at": "2026-12-05T10:00:00Z", "status": "classical", "tlsVersion": "TLS1.3", "kexGroup": "X25519" }
+      ],
+      "source_url": "https://www.iana.org/domains/reserved",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "category": "sample_test",
+      "name": "IANA (sample test)",
+      "hostname": "iana.org",
+      "status": "inconsistent",
+      "tlsVersion": "TLS1.3",
+      "kexGroup": "X25519MLKEM768",
+      "runs": [
+        { "at": "2026-12-03T10:00:00Z", "status": "pq_hybrid", "tlsVersion": "TLS1.3", "kexGroup": "X25519MLKEM768" },
+        { "at": "2026-12-04T10:00:00Z", "status": "classical", "tlsVersion": "TLS1.3", "kexGroup": "X25519" },
+        { "at": "2026-12-05T10:00:00Z", "status": "pq_hybrid", "tlsVersion": "TLS1.3", "kexGroup": "X25519MLKEM768" }
+      ],
+      "source_url": "https://www.iana.org/",
+      "retrieved_on": "2026-12-05"
+    }
+  ]
+}

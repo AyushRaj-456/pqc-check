@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "verifyNote": "Verify directives and OpenSSL/Go version requirements against your server's current documentation before deploying.",
+  "guides": [
+    {
+      "id": "nginx",
+      "label": "nginx",
+      "title": "nginx (built against OpenSSL 3.5+)",
+      "note": "Requires nginx linked with OpenSSL 3.5 or newer. X25519MLKEM768 is negotiated on TLS 1.3 connections.",
+      "snippet": "ssl_protocols TLSv1.2 TLSv1.3;\nssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;",
+      "docsUrl": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_ecdh_curve"
+    },
+    {
+      "id": "apache",
+      "label": "Apache",
+      "title": "Apache HTTP Server (mod_ssl, OpenSSL 3.5+)",
+      "note": "Requires Apache 2.4.8+ built against OpenSSL 3.5+ so SSLOpenSSLConfCmd Groups recognizes X25519MLKEM768.",
+      "snippet": "SSLProtocol -all +TLSv1.2 +TLSv1.3\nSSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1",
+      "docsUrl": "https://httpd.apache.org/docs/2.4/mod/mod_ssl.html#sslopensslconfcmd"
+    },
+    {
+      "id": "caddy_go",
+      "label": "Caddy / Go",
+      "title": "Caddy & Go (Go 1.24+ crypto/tls)",
+      "note": "Servers built with Go 1.24+ negotiate X25519MLKEM768 by default for TLS 1.3 unless CurvePreferences overrides it. In a Caddyfile you can also list curves explicitly:",
+      "snippet": "# Caddyfile (TLS 1.3)\ntls {\n  curves x25519mlkem768 x25519 secp256r1\n}\n\n// Go crypto/tls (Go 1.24+): leave CurvePreferences nil, or:\nCurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256}",
+      "docsUrl": "https://caddyserver.com/docs/caddyfile/directives/tls"
+    },
+    {
+      "id": "cdn",
+      "label": "CDN / Proxy",
+      "title": "CDN or managed reverse proxy",
+      "note": "If a CDN or load balancer terminates TLS in front of your origin, changing origin config alone has no effect. Enable TLS 1.3 and X25519MLKEM768 post-quantum key agreement in your CDN/edge TLS settings.",
+      "snippet": "Edge TLS checklist:\n1. Confirm TLS 1.3 is enabled at the edge.\n2. Enable hybrid ML-KEM (X25519MLKEM768) in your CDN TLS settings.\n3. Re-scan your hostname after propagation.",
+      "docsUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "check-pqc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test extension/tests/*.test.js",
+    "check-privacy": "node scripts/check-privacy.mjs --dir extension --check-policy",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

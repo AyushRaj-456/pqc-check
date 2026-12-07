@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  go-scanner:
+    name: Go Scanner (vet, test -race, govulncheck, staticcheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scanner
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Go
+        uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b # v5.4.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: scanner/go.mod
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run go test with race detector
+        run: go test -race -v ./...
+
+      - name: Build scanner binary
+        run: CGO_ENABLED=0 go build ./cmd/scanner
+
+      - name: Install and run govulncheck
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
+
+      - name: Run staticcheck (if available)
+        run: |
+          if go install honnef.co/go/tools/cmd/staticcheck@latest; then
+            staticcheck ./...
+          else
+            echo "staticcheck unavailable; skipping"
+          fi
+
+  js-extension:
+    name: Extension JS (node --test, privacy check, release build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@cdca7365955ff42e72ea4f32e685e4fb3c8f3a28 # v4.3.0
+        with:
+          node-version: "22"
+
+      - name: Run extension unit tests
+        run: node --test extension/tests/*.test.js
+
+      - name: Run privacy and manifest check (dev + policy coverage)
+        run: node scripts/check-privacy.mjs --dir extension --check-policy
+
+      - name: Build release bundle and verify release manifest + policy coverage
+        run: |
+          node scripts/build.mjs
+          node scripts/check-privacy.mjs --dir dist --release --check-policy
+          node scripts/package.mjs
+
+  go-report:
+    name: Go Report CLI (vet, test, dry-run)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: report
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Go
+        uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36d1fcb99157228 # v5.4.0
+        with:
+          go-version-file: report/go.mod
+          cache-dependency-path: |
+            scanner/go.sum
+            report/go.mod
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run unit tests with race detector
+        run: go test -race -v ./...
+
+      - name: Verify sample seeds dry-run
+        run: go run ./cmd/report --dry-run --seeds seeds/sample-test.csv

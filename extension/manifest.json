@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "102",
+  "name": "__MSG_ext_name__",
+  "short_name": "__MSG_ext_short_name__",
+  "description": "__MSG_ext_description__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "permissions": [
+    "storage",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://scanner.check-pqc.example/*",
+    "http://localhost:8080/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "src/core/scoring-lib.js",
+        "src/content/detector.js",
+        "src/content/banner.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "match_about_blank": false
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "__MSG_ext_action_title__",
+    "default_icon": {
+      "16": "assets/icons/off-16.png",
+      "32": "assets/icons/off-32.png",
+      "48": "assets/icons/off-48.png",
+      "128": "assets/icons/off-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/pq-16.png",
+    "32": "assets/icons/pq-32.png",
+    "48": "assets/icons/pq-48.png",
+    "128": "assets/icons/pq-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check PQC — Deep Analysis</title>
+    <link rel="stylesheet" href="deep.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <img src="../../assets/icons/pq-48.png" width="36" height="36" alt="" />
+        <div>
+          <h1 id="deep-heading"></h1>
+          <p id="deep-subtitle" class="muted"></p>
+        </div>
+      </header>
+
+      <section class="explainer-card" aria-labelledby="deep-explainer-heading">
+        <h2 id="deep-explainer-heading" class="sr-only"></h2>
+        <p id="deep-banner-notice"></p>
+        <p id="deep-limits-note" class="muted"></p>
+        <div class="controls">
+          <button id="btn-start" type="button" class="btn-primary"></button>
+          <button id="btn-stop" type="button" class="btn-secondary" disabled></button>
+          <button id="btn-reload" type="button" class="btn-secondary" disabled></button>
+          <button id="btn-clear" type="button" class="btn-secondary"></button>
+          <label class="inline-check">
+            <input id="chk-clear-nav" type="checkbox" />
+            <span id="lbl-clear-nav"></span>
+          </label>
+        </div>
+        <p id="deep-status-msg" class="status-msg" role="status" aria-live="polite" hidden></p>
+        <p id="deep-error-msg" class="error-msg" role="alert" hidden></p>
+      </section>
+
+      <section class="summary-strip" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="sr-only"></h2>
+        <span id="summary-counts" class="summary-main"></span>
+        <span id="summary-pcts" class="muted"></span>
+        <span id="summary-meta" class="muted"></span>
+      </section>
+
+      <section class="toolbar" aria-label="Filters and exports">
+        <div class="filters">
+          <label class="inline-check">
+            <input id="filter-third" type="checkbox" />
+            <span id="lbl-filter-third"></span>
+          </label>
+          <label class="inline-check">
+            <input id="filter-classical" type="checkbox" />
+            <span id="lbl-filter-classical"></span>
+          </label>
+          <label class="sr-only" id="lbl-search" for="filter-search"></label>
+          <input id="filter-search" type="search" autocomplete="off" />
+        </div>
+
+        <div class="exports">
+          <span id="lbl-export" class="export-label"></span>
+          <button id="btn-export-json" type="button" class="btn-secondary"></button>
+          <button id="btn-export-csv" type="button" class="btn-secondary"></button>
+          <button id="btn-export-html" type="button" class="btn-secondary"></button>
+        </div>
+      </section>
+
+      <section class="table-wrap" aria-labelledby="table-heading">
+        <h2 id="table-heading" class="sr-only"></h2>
+        <p id="empty-state" class="empty-state"></p>
+        <table id="origins-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="origin"><button type="button" class="sort-btn" data-col="origin"></button></th>
+              <th scope="col" data-sort="party"><button type="button" class="sort-btn" data-col="party"></button></th>
+              <th scope="col" data-sort="requests"><button type="button" class="sort-btn" data-col="requests"></button></th>
+              <th scope="col" data-sort="bytes"><button type="button" class="sort-btn" data-col="bytes"></button></th>
+              <th scope="col" data-sort="tls"><button type="button" class="sort-btn" data-col="tls"></button></th>
+              <th scope="col" data-sort="groups"><button type="button" class="sort-btn" data-col="groups"></button></th>
+              <th scope="col" data-sort="status"><button type="button" class="sort-btn" data-col="status"></button></th>
+            </tr>
+          </thead>
+          <tbody id="origins-tbody"></tbody>
+        </table>
+      </section>
+
+      <footer class="footer">
+        <span id="deep-footer"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="deep.js"></script>
+  </body>
+</html>

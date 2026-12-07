@@ -1,0 +1,27 @@
+# Render Blueprint example for Check PQC Go scanner (free web service)
+# See docs/11-DEPLOYMENT-AND-RELEASE.md and scanner/deploy/README.md.
+# Note: Render free web services sleep after inactivity; cold starts are
+# handled gracefully by the extension's timeout and "checking" state.
+services:
+  - type: web
+    name: check-pqc-scanner
+    runtime: docker
+    plan: free
+    rootDir: scanner
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: TRUSTED_PROXY
+        value: "true"
+      - key: RATE_PER_MIN
+        value: "30"
+      - key: RATE_BURST
+        value: "10"
+      - key: MAX_CONCURRENT_SCANS
+        value: "32"
+      - key: CACHE_ENTRIES
+        value: "10000"
+      - key: SCAN_TIMEOUT_SECONDS
+        value: "10"
